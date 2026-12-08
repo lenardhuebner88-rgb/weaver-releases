@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var pick = null;
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        if (q === "de" || q === "en") pick = q;
+        if (!pick) {
+          var s = localStorage.getItem("weaver-lang");
+          if (s === "de" || s === "en") pick = s;
+        }
+      } catch (e) {}
+      if (!pick) pick = (navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+      document.documentElement.lang = pick;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <title>Weaver: start coding agents on your PC, steer them from your phone</title>
+  <meta name="description" content="Weaver puts Claude, Codex, Grok, Devin and Antigravity into one calm workspace on Windows 11. It runs on your own PC with the subscriptions you already pay for and reaches your Android phone over your private tailnet. Early Preview.">
+  <meta name="theme-color" content="#131211">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Weaver: start coding agents on your PC, steer them from your phone">
+  <meta property="og:description" content="One calm workspace for Claude, Codex and friends on Windows 11. Your PC, your subscriptions, your private network. No platform fee, no API keys, no cloud relay.">
+  <meta property="og:url" content="https://lenardhuebner88-rgb.github.io/weaver-releases/">
+  <meta property="og:image" content="https://lenardhuebner88-rgb.github.io/weaver-releases/assets/brand/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/shots/desktop-thread.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-windows" viewBox="0 0 20 20"><path fill="currentColor" d="M2.5 3.6 8.8 2.7v6.6H2.5zM9.8 2.6l7.7-1.1v7.8H9.8zM2.5 10.3h6.3v6.6l-6.3-.9zM9.8 10.3h7.7v7.8l-7.7-1.1z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 4v12m0 0-5-5m5 5 5-5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m8 5 5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m6 6 8 8M14 6l-8 8"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5.5 10h9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path fill="currentColor" d="M7 4.8v10.4a.8.8 0 0 0 1.2.7l8.2-5.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.7a8.3 8.3 0 0 0-2.6 16.2c.4.1.6-.2.6-.4v-1.5c-2.3.5-2.8-1-2.8-1-.4-1-.9-1.2-.9-1.2-.8-.5 0-.5 0-.5.8.1 1.3.9 1.3.9.7 1.3 2 .9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.8-.9-3.8-4.1 0-.9.3-1.6.9-2.2-.1-.2-.4-1 .1-2.2 0 0 .7-.2 2.3.9a7.9 7.9 0 0 1 4.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2 .1 2.2.5.6.9 1.3.9 2.2 0 3.2-2 3.9-3.8 4.1.3.3.6.8.6 1.5v2.3c0 .2.2.5.6.4A8.3 8.3 0 0 0 10 1.7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 3.8 5v4.6c0 3.7 2.6 6.6 6.2 7.9 3.6-1.3 6.2-4.2 6.2-7.9V5z"/><path d="M10 6.8v3.6M10 13.2h.01"/></g></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 3.8 5v4.6c0 3.7 2.6 6.6 6.2 7.9 3.6-1.3 6.2-4.2 6.2-7.9V5z"/><path d="m7.3 10 1.9 1.9 3.6-3.8"/></g></symbol>
+    <symbol id="i-monitor" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10" rx="1.6"/><path d="M7 17h6M10 13.5V17"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="9" height="16" rx="2.2"/><path d="M9 15h2"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="13.5" r="3.5"/><path d="m9 11 7-7m-2.5 2.5L15 8m-3.5-3.5L13 6"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.5h.01"/></g></symbol>
+    <symbol id="i-bug" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="8" height="10.5" rx="4"/><path d="M8 6V5a2 2 0 0 1 4 0v1M3 10h3m8 0h3M3.8 15l2.4-1.2m10 1.2-2.4-1.2M3.8 5.5 6.2 7.5m10-2L13.8 7.5"/></g></symbol>
+    <symbol id="i-rotate" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 1.8-4.3L4 7.5"/><path d="M4 3.5v4h4"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 4H5a1.5 1.5 0 0 0-1.5 1.5v9.5A1.5 1.5 0 0 0 5 16.5h9.5A1.5 1.5 0 0 0 16 15v-3M11 3.5h5.5V9M16.5 3.5 9 11"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m6 8 2.5 2L6 12m4.5 0H14"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.8V10l2.8 1.8"/></g></symbol>
+    <symbol id="i-cap-min" viewBox="0 0 10 10"><path d="M1 5h8" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-cap-max" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx=".6" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-cap-close" viewBox="0 0 10 10"><path d="m1.5 1.5 7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Weaver">
+        <img src="assets/brand/wordmark.svg" alt="Weaver" width="75" height="28">
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#why"><span lang="en">Why Weaver</span><span lang="de">Warum Weaver</span></a>
+        <a href="#plans"><span lang="en">Your plans</span><span lang="de">Deine Abos</span></a>
+        <a href="#setup">Setup</a>
+        <a href="#preview">Early Preview</a>
+      </nav>
+      <div class="nav__tools">
+        <a class="btn btn--lime btn--xs nav__get" data-download data-nav-get href="https://github.com/lenardhuebner88-rgb/weaver-releases/releases/latest" tabindex="-1" aria-hidden="true">
+          <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
+          <span lang="en">Download</span><span lang="de">Laden</span>
+        </a>
+        <div class="lang" role="group" aria-label="Language / Sprache">
+          <button type="button" class="lang__opt" data-set-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+          <button type="button" class="lang__opt" data-set-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+        <a class="nav__gh" href="https://github.com/lenardhuebner88-rgb/weaver-releases" aria-label="GitHub: weaver-releases">
+          <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__top">
+        <h1 class="hero__title" id="hero-title">
+          <span lang="en"><span class="hero__line">Start agents on your PC.</span> <span class="hero__line">Steer them from your phone.</span></span>
+          <span lang="de"><span class="hero__line">Starte Agenten am PC.</span> <span class="hero__line">Steuere sie vom Handy.</span></span>
+        </h1>
+
+          <div class="hero__lead">
+            <p lang="en">Weaver puts Claude, Codex and friends into one calm workspace on Windows&nbsp;11. It runs on your own machine, on the subscriptions you already pay for, and follows you to your Android phone over your private tailnet.</p>
+            <p lang="de">Weaver bringt Claude, Codex &amp; Co. in einen ruhigen Arbeitsplatz unter Windows&nbsp;11. Es läuft auf deinem eigenen Rechner, mit den Abos, die du schon bezahlst, und kommt über dein privates Tailnet mit aufs Android-Handy.</p>
+          </div>
+
+          <div class="hero__act" data-hero-act>
+            <div class="cta">
+              <a class="btn btn--lime" data-download href="https://github.com/lenardhuebner88-rgb/weaver-releases/releases/latest">
+                <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
+                <span class="btn__label"><span lang="en">Download for Windows 11</span><span lang="de">Für Windows 11 laden</span></span>
+                <span class="btn__ver" data-version data-version-chip>&middot;&middot;&middot;</span>
+              </a>
+              <a class="btn btn--ghost" href="#setup">
+                <span lang="en">Setup in 4 steps</span><span lang="de">In 4 Schritten startklar</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </a>
+            </div>
+            <div class="hero__meta">
+              <p class="release" data-release data-state="loading">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span class="release__file" data-filename>Weaver_x64-setup.exe</span>
+                <span class="release__rest">
+                  <span lang="en">Early Preview &middot; 64-bit</span><span lang="de">Early Preview &middot; 64-Bit</span>
+                  <span data-pubdate-wrap hidden> &middot; <time data-pubdate></time></span>
+                </span>
+              </p>
+              <!-- Demo video slot: put a video URL (.mp4/.webm) or an embed URL into data-src to switch it on. -->
+              <button type="button" class="demo" data-demo data-src="" disabled>
+                <span class="demo__play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+                <span data-demo-label><span lang="en">Demo video coming soon</span><span lang="de">Demo-Video folgt bald</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="stage">
+          <div class="rail" aria-hidden="true">
+            <span class="rail__end rail__end--pc"><span class="rail__dot"></span><span lang="en">Your PC &middot; Windows 11</span><span lang="de">Dein PC &middot; Windows 11</span></span>
+            <span class="rail__line">
+              <span class="rail__tag"><svg class="ic"><use href="#i-lock"/></svg><span lang="en">your private tailnet, no relay</span><span lang="de">dein privates Tailnet, kein Relay</span></span>
+            </span>
+            <span class="rail__end rail__end--phone"><span lang="en">Your phone &middot; Android</span><span lang="de">Dein Handy &middot; Android</span><span class="rail__dot"></span></span>
+          </div>
+
+          <div class="comp">
+            <svg class="weave" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="weave__violet" d="M40 90 330 700 610 300"/>
+              <path class="weave__lime" d="M640 330 900 720 1170 110"/>
+            </svg>
+
+            <div class="win win--hero">
+              <div class="win__bar" aria-hidden="true">
+                <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+                <span class="win__title">Weaver</span>
+                <span class="win__caps">
+                  <svg><use href="#i-cap-min"/></svg><svg><use href="#i-cap-max"/></svg><svg><use href="#i-cap-close"/></svg>
+                </span>
+              </div>
+              <div class="win__view">
+              <img class="win__shot" src="assets/shots/desktop-thread.webp" width="2560" height="1600" decoding="async" fetchpriority="high"
+                   alt="Weaver on Windows: a sidebar with sessions running on Codex, Claude, Devin and Grok, and an open thread with readable work steps, three subagents and a message box"
+                   data-alt-en="Weaver on Windows: a sidebar with sessions running on Codex, Claude, Devin and Grok, and an open thread with readable work steps, three subagents and a message box"
+                   data-alt-de="Weaver unter Windows: eine Seitenleiste mit Sitzungen auf Codex, Claude, Devin und Grok und ein offener Thread mit lesbaren Arbeitsschritten, drei Subagenten und Eingabefeld">
+              <span class="win__hl" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="phone phone--hero">
+              <div class="phone__screen">
+                <div class="phone__status" aria-hidden="true">
+                  <span>10:30</span>
+                  <span class="phone__cam"></span>
+                  <span class="phone__sys">
+                    <svg viewBox="0 0 16 12"><path d="M8 10.5 1.2 3.8a9.6 9.6 0 0 1 13.6 0z" fill="currentColor"/></svg>
+                    <svg viewBox="0 0 22 12"><rect x=".5" y=".5" width="18" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="8" rx="1.6" fill="currentColor"/><rect x="19.5" y="4" width="1.6" height="4" rx=".8" fill="currentColor"/></svg>
+                  </span>
+                </div>
+                <div class="phone__view">
+                  <img src="assets/shots/android-chats.webp" width="720" height="1280" decoding="async"
+                       alt="The same sessions in the Weaver Android app, including the one that is running on the PC"
+                       data-alt-en="The same sessions in the Weaver Android app, including the one that is running on the PC"
+                       data-alt-de="Dieselben Sitzungen in der Weaver-Android-App, darunter die, die gerade am PC läuft">
+                  <span class="phone__hl" aria-hidden="true"></span>
+                </div>
+                <span class="phone__pill" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="stage__cap">
+            <span lang="en">Real captures of Weaver for Windows and Android, filled with demo sessions. The same work, live on both screens.</span>
+            <span lang="de">Echte Aufnahmen von Weaver für Windows und Android, gefüllt mit Demo-Sitzungen. Dieselbe Arbeit, live auf beiden Bildschirmen.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Why Weaver -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="why-title">
+            <span lang="en"><span class="nw">Your machine.</span> <span class="nw">Your plans.</span> <span class="nw">Your network.</span></span>
+            <span lang="de"><span class="nw">Dein Rechner.</span> <span class="nw">Deine Abos.</span> <span class="nw">Dein Netz.</span></span>
+          </h2>
+          <p class="section__lead" lang="en">Agents in bare terminals get chaotic fast. Cloud workspaces add a bill and a middleman. Weaver is the third way.</p>
+          <p class="section__lead" lang="de">Agenten in nackten Terminals werden schnell unübersichtlich. Cloud-Workspaces bringen eine Rechnung und einen Mittelsmann mit. Weaver ist der dritte Weg.</p>
+        </header>
+
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <caption class="sr-only"><span lang="en">Bare terminals and cloud workspaces compared with Weaver</span><span lang="de">Nackte Terminals und Cloud-Workspaces im Vergleich mit Weaver</span></caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">
+                  <span class="cmp__name"><span lang="en">Terminal chaos</span><span lang="de">Terminal-Chaos</span></span>
+                  <span class="cmp__sub"><span lang="en">one CLI per tab</span><span lang="de">ein CLI pro Tab</span></span>
+                </th>
+                <th scope="col">
+                  <span class="cmp__name"><span lang="en">Cloud wrappers</span><span lang="de">Cloud-Wrapper</span></span>
+                  <span class="cmp__sub"><span lang="en">hosted workspaces</span><span lang="de">gehostete Workspaces</span></span>
+                </th>
+                <th scope="col" class="cmp__us">
+                  <span class="cmp__name"><img src="assets/brand/favicon.svg" alt="" width="20" height="20">Weaver</span>
+                  <span class="cmp__sub"><span lang="en">your PC, one workspace</span><span lang="de">dein PC, ein Arbeitsplatz</span></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span lang="en">Where it runs</span><span lang="de">Wo es läuft</span></th>
+                <td class="is-yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">Your PC</span><span lang="de">Dein PC</span></span></td>
+                <td class="is-no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Their servers</span><span lang="de">Deren Server</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">Your PC, in its own WSL2 environment</span><span lang="de">Dein PC, in einer eigenen WSL2-Umgebung</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span lang="en">Cost on top of your AI plans</span><span lang="de">Kosten zusätzlich zu deinen KI-Abos</span></th>
+                <td class="is-yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">$0</span><span lang="de">0&nbsp;€</span></span></td>
+                <td class="is-no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Another subscription</span><span lang="de">Noch ein Abo</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">$0, no platform fee</span><span lang="de">0&nbsp;€, keine Plattformgebühr</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span lang="en">Sign-in</span><span lang="de">Anmeldung</span></th>
+                <td class="is-meh"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">Every CLI on its own</span><span lang="de">Jedes CLI für sich</span></span></td>
+                <td class="is-no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Their account, often API keys</span><span lang="de">Deren Konto, oft API-Schlüssel</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">Browser sign-in with your Claude and ChatGPT plans, no API key</span><span lang="de">Browser-Anmeldung mit deinem Claude- und ChatGPT-Abo, ohne API-Schlüssel</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span lang="en">From your phone</span><span lang="de">Vom Handy aus</span></th>
+                <td class="is-no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">Hardly</span><span lang="de">Kaum</span></span></td>
+                <td class="is-meh"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Through their cloud</span><span lang="de">Über deren Cloud</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">Android app over your own tailnet, no relay</span><span lang="de">Android-App über dein eigenes Tailnet, ohne Relay</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span lang="en">What you read</span><span lang="de">Was du liest</span></th>
+                <td class="is-no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">Raw terminal streams</span><span lang="de">Rohe Terminal-Streams</span></span></td>
+                <td class="is-meh"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Depends on the product</span><span lang="de">Je nach Produkt</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">Structured threads with plan and live work</span><span lang="de">Strukturierte Threads mit Plan und Live-Arbeit</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Updates</th>
+                <td class="is-meh"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span><b class="cmp__who"><span lang="en">Terminals</span><span lang="de">Terminals</span></b><span lang="en">Tool by tool, by hand</span><span lang="de">Tool für Tool, von Hand</span></span></td>
+                <td class="is-meh"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span><b class="cmp__who"><span lang="en">Cloud</span><span lang="de">Cloud</span></b><span lang="en">Out of your hands</span><span lang="de">Nicht in deiner Hand</span></span></td>
+                <td class="is-win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp__who">Weaver</b><span lang="en">One signed update with backup and rollback</span><span lang="de">Ein signiertes Update mit Backup und Rollback</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Proof in three tabs -->
+        <div class="show" data-tabs>
+          <div class="show__tabs" role="tablist" aria-label="Weaver">
+            <button type="button" class="tab" role="tab" id="tab-desk" aria-controls="panel-desk" aria-selected="true">
+              <svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>
+              <span class="tab__long"><span lang="en">Desktop workspace</span><span lang="de">Arbeitsplatz am PC</span></span>
+              <span class="tab__short"><span lang="en">Desktop</span><span lang="de">PC</span></span>
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-phone" aria-controls="panel-phone" aria-selected="false" tabindex="-1">
+              <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span class="tab__long"><span lang="en">Phone control</span><span lang="de">Steuerung vom Handy</span></span>
+              <span class="tab__short"><span lang="en">Phone</span><span lang="de">Handy</span></span>
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-update" aria-controls="panel-update" aria-selected="false" tabindex="-1">
+              <svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>
+              <span class="tab__long"><span lang="en">Safe updates</span><span lang="de">Sichere Updates</span></span>
+              <span class="tab__short">Updates</span>
+            </button>
+          </div>
+
+          <div class="show__panel" role="tabpanel" id="panel-desk" aria-labelledby="tab-desk" tabindex="0">
+            <div class="show__text">
+              <h3><span lang="en">Built for directing and reading, not for staring at terminal streams.</span><span lang="de">Zum Dirigieren und Lesen gebaut, nicht zum Starren auf Terminal-Streams.</span></h3>
+              <ul class="points">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Structured agent threads: every command, search and edit is a step you can read.</span><span lang="de">Strukturierte Agenten-Threads: Jeder Befehl, jede Suche und jede Änderung ist ein lesbarer Schritt.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Plan and live work stay in view, subagents included.</span><span lang="de">Plan und laufende Arbeit bleiben im Blick, Subagenten inklusive.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">One sidebar for every environment: your PC, plus a Linux server if you have one.</span><span lang="de">Eine Seitenleiste für alle Umgebungen: dein PC und, wenn du einen hast, ein Linux-Server.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">A terminal and a shared folder are there once you switch them on.</span><span lang="de">Terminal und geteilter Ordner sind da, sobald du sie einschaltest.</span></li>
+              </ul>
+            </div>
+            <div class="show__vis show__vis--desk">
+              <div class="win">
+                <div class="win__bar" aria-hidden="true">
+                  <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+                  <span class="win__title">Weaver</span>
+                  <span class="win__caps"><svg><use href="#i-cap-min"/></svg><svg><use href="#i-cap-max"/></svg><svg><use href="#i-cap-close"/></svg></span>
+                </div>
+                <img class="win__shot" src="assets/shots/desktop-activity.webp" width="2560" height="1600" loading="lazy" decoding="async"
+                     alt="Weaver's Activity view: the conversation as a searchable list of messages and tool steps with their durations"
+                     data-alt-en="Weaver's Activity view: the conversation as a searchable list of messages and tool steps with their durations"
+                     data-alt-de="Die Activity-Ansicht von Weaver: der Verlauf als durchsuchbare Liste aus Nachrichten und Werkzeugschritten mit ihrer Dauer">
+              </div>
+            </div>
+          </div>
+
+          <div class="show__panel" role="tabpanel" id="panel-phone" aria-labelledby="tab-phone" tabindex="0">
+            <div class="show__text">
+              <h3><span lang="en">Real remote control, over a network that is yours.</span><span lang="de">Echte Fernsteuerung, über ein Netz, das dir gehört.</span></h3>
+              <ul class="points">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Setup opens an HTTPS share inside your tailnet and shows a QR code for the Android app, served straight from your own PC.</span><span lang="de">Die Einrichtung öffnet eine HTTPS-Freigabe in deinem Tailnet und zeigt einen QR-Code für die Android-App, ausgeliefert direkt von deinem eigenen PC.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">No port forwarding, no third-party cloud relay.</span><span lang="de">Keine Portfreigabe, kein Cloud-Relay eines Dritten.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Follow every session, answer what needs you, switch models and read the diff from the sofa.</span><span lang="de">Jede Sitzung verfolgen, Rückfragen beantworten, Modelle wechseln und den Diff lesen, alles vom Sofa aus.</span></li>
+              </ul>
+              <p class="aside"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span lang="en">Your phone reaches Weaver while your PC is awake.</span><span lang="de">Dein Handy erreicht Weaver, solange dein PC wach ist.</span></p>
+            </div>
+            <div class="show__vis show__vis--phone">
+              <div class="dlg dlg--qr">
+                <div class="win__bar" aria-hidden="true">
+                  <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+                  <span class="win__title">Set up Weaver</span>
+                  <span class="win__caps"><svg><use href="#i-cap-close"/></svg></span>
+                </div>
+                <img src="assets/shots/setup-phone.webp" width="1304" height="712" loading="lazy" decoding="async"
+                     alt="Weaver setup, phone access: the address for your phone inside your tailnet and a QR code that downloads the Android app"
+                     data-alt-en="Weaver setup, phone access: the address for your phone inside your tailnet and a QR code that downloads the Android app"
+                     data-alt-de="Weaver-Einrichtung, Handy-Zugang: die Adresse für dein Handy in deinem Tailnet und ein QR-Code, der die Android-App lädt">
+              </div>
+              <div class="phone phone--a">
+                <div class="phone__screen">
+                  <div class="phone__view"><img src="assets/shots/android-model-picker.webp" width="720" height="1435" loading="lazy" decoding="async"
+                       alt="Model picker in the Android app with Claude, Codex, Grok, Devin and Antigravity"
+                       data-alt-en="Model picker in the Android app with Claude, Codex, Grok, Devin and Antigravity"
+                       data-alt-de="Modellauswahl in der Android-App mit Claude, Codex, Grok, Devin und Antigravity"></div>
+                </div>
+              </div>
+              <div class="phone phone--b">
+                <div class="phone__screen">
+                  <div class="phone__view"><img src="assets/shots/android-changes.webp" width="720" height="1280" loading="lazy" decoding="async"
+                       alt="Changes view in the Android app with changed files and a diff"
+                       data-alt-en="Changes view in the Android app with changed files and a diff"
+                       data-alt-de="Änderungsansicht in der Android-App mit geänderten Dateien und Diff"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="show__panel" role="tabpanel" id="panel-update" aria-labelledby="tab-update" tabindex="0">
+            <div class="show__text">
+              <h3><span lang="en">One click updates everything. One click takes it back.</span><span lang="de">Ein Klick aktualisiert alles. Ein Klick nimmt es zurück.</span></h3>
+              <ul class="points">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">One Ed25519-signed update moves the Windows app, the WSL2 server and the Android APK forward together.</span><span lang="de">Ein Ed25519-signiertes Update hebt Windows-App, WSL2-Server und Android-APK gemeinsam an.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Nothing installs before the signature checks out.</span><span lang="de">Installiert wird erst, wenn die Signatur stimmt.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Weaver backs up its SQLite database before every server update.</span><span lang="de">Vor jedem Server-Update sichert Weaver seine SQLite-Datenbank.</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">If an update fails, <em>Restore previous version</em> brings you back in one click.</span><span lang="de">Scheitert ein Update, bringt dich <em>Restore previous version</em> mit einem Klick zurück.</span></li>
+              </ul>
+              <div class="bundle" aria-hidden="true">
+                <span class="bundle__part">Windows</span><span class="bundle__part">WSL2</span><span class="bundle__part">APK</span>
+                <span class="bundle__join"></span>
+                <span class="bundle__sig"><svg class="ic"><use href="#i-shield-check"/></svg>Ed25519 <code data-version>&middot;&middot;&middot;</code></span>
+              </div>
+            </div>
+            <div class="show__vis show__vis--update">
+              <div class="dlg dlg--update">
+                <div class="win__bar" aria-hidden="true">
+                  <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+                  <span class="win__title">Update Weaver</span>
+                  <span class="win__caps"><svg><use href="#i-cap-close"/></svg></span>
+                </div>
+                <img src="assets/shots/update-available.webp" width="1120" height="480" loading="lazy" decoding="async"
+                     alt="Weaver's update window: a new version is available on the stable channel, with an Install update button"
+                     data-alt-en="Weaver's update window: a new version is available on the stable channel, with an Install update button"
+                     data-alt-de="Das Update-Fenster von Weaver: Im Stable-Kanal ist eine neue Version verfügbar, mit dem Knopf Install update">
+              </div>
+              <div class="dlg dlg--recover">
+                <div class="win__bar" aria-hidden="true">
+                  <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+                  <span class="win__title">Weaver</span>
+                  <span class="win__caps"><svg><use href="#i-cap-close"/></svg></span>
+                </div>
+                <img src="assets/shots/update-recovery.webp" width="1300" height="712" loading="lazy" decoding="async"
+                     alt="Weaver's safety net after a failed server update: the previous version and a backup of your chats are kept, with a Restore previous version button"
+                     data-alt-en="Weaver's safety net after a failed server update: the previous version and a backup of your chats are kept, with a Restore previous version button"
+                     data-alt-de="Das Sicherheitsnetz von Weaver nach einem gescheiterten Server-Update: Die vorherige Version und ein Backup deiner Chats bleiben erhalten, mit dem Knopf Restore previous version">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscriptions -->
+    <section class="section" id="plans" aria-labelledby="plans-title">
+      <div class="wrap plans">
+        <div class="plans__main">
+          <header class="section__head">
+            <h2 id="plans-title">
+              <span lang="en">Bring the plans you already pay for.</span>
+              <span lang="de">Bring die Abos mit, die du schon bezahlst.</span>
+            </h2>
+            <p class="section__lead" lang="en">Weaver signs in to your own accounts, right in the browser. No API key, no extra AI subscription, no platform fee.</p>
+            <p class="section__lead" lang="de">Weaver meldet sich direkt im Browser bei deinen eigenen Konten an. Kein API-Schlüssel, kein zusätzliches KI-Abo, keine Plattformgebühr.</p>
+          </header>
+
+          <ul class="providers">
+            <li class="provider provider--lead">
+              <img class="provider__mark" src="assets/marks/anthropic.svg" alt="" width="36" height="36">
+              <div class="provider__id">
+                <h3>Claude</h3>
+                <p><span lang="en">Claude Pro or Max</span><span lang="de">Claude Pro oder Max</span></p>
+              </div>
+              <p class="provider__how"><span lang="en">Browser sign-in</span><span lang="de">Anmeldung im Browser</span></p>
+              <span class="tag tag--ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">No API key</span><span lang="de">Kein API-Schlüssel</span></span>
+            </li>
+            <li class="provider provider--lead">
+              <span class="provider__mark provider__mark--mono" aria-hidden="true" data-mark="openai"></span>
+              <div class="provider__id">
+                <h3>Codex</h3>
+                <p><span lang="en">ChatGPT Plus or Pro</span><span lang="de">ChatGPT Plus oder Pro</span></p>
+              </div>
+              <p class="provider__how"><span lang="en">Browser sign-in with a one-time code</span><span lang="de">Anmeldung im Browser mit Einmalcode</span></p>
+              <span class="tag tag--ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">No API key</span><span lang="de">Kein API-Schlüssel</span></span>
+            </li>
+            <li class="provider">
+              <span class="provider__mark provider__mark--mono" aria-hidden="true" data-mark="xai"></span>
+              <div class="provider__id"><h3>Grok</h3></div>
+              <p class="provider__how"><span lang="en">Your xAI account</span><span lang="de">Dein xAI-Konto</span></p>
+            </li>
+            <li class="provider">
+              <span class="provider__mark provider__mark--mono" aria-hidden="true" data-mark="devin"></span>
+              <div class="provider__id"><h3>Devin</h3></div>
+              <p class="provider__how"><span lang="en">Your Devin account</span><span lang="de">Dein Devin-Konto</span></p>
+            </li>
+            <li class="provider">
+              <img class="provider__mark" src="assets/marks/antigravity.svg" alt="" width="26" height="26">
+              <div class="provider__id"><h3>Antigravity</h3></div>
+              <p class="provider__how"><span lang="en">Your Google account</span><span lang="de">Dein Google-Konto</span></p>
+            </li>
+          </ul>
+
+          <p class="next">
+            <span class="next__label"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">Coming next</span><span lang="de">Als Nächstes</span></span>
+            <span class="next__item"><span lang="en">Local models: LM Studio, Ollama, llama.cpp</span><span lang="de">Lokale Modelle: LM Studio, Ollama, llama.cpp</span></span>
+            <span class="next__item"><span lang="en">Polish for the iPhone web app</span><span lang="de">Feinschliff für die iPhone-Web-App</span></span>
+          </p>
+        </div>
+
+        <aside class="receipt" aria-labelledby="receipt-title">
+          <p class="receipt__head" id="receipt-title"><span lang="en">What Weaver adds to your bill</span><span lang="de">Was Weaver auf deine Rechnung setzt</span></p>
+          <dl class="receipt__rows">
+            <div><dt>Claude Pro / Max</dt><dd><span lang="en">your plan</span><span lang="de">dein Abo</span></dd></div>
+            <div><dt>ChatGPT Plus / Pro</dt><dd><span lang="en">your plan</span><span lang="de">dein Abo</span></dd></div>
+            <div><dt><span lang="en">API keys</span><span lang="de">API-Schlüssel</span></dt><dd><span lang="en">none</span><span lang="de">keine</span></dd></div>
+            <div><dt><span lang="en">Cloud workspace</span><span lang="de">Cloud-Workspace</span></dt><dd><span lang="en">none</span><span lang="de">keiner</span></dd></div>
+            <div><dt><span lang="en">Weaver platform fee</span><span lang="de">Weaver-Plattformgebühr</span></dt><dd><span lang="en">$0.00</span><span lang="de">0,00&nbsp;€</span></dd></div>
+          </dl>
+          <p class="receipt__total">
+            <span><span lang="en">On top of your plans</span><span lang="de">Zusätzlich zu deinen Abos</span></span>
+            <strong><span lang="en">$0</span><span lang="de">0&nbsp;€</span></strong>
+          </p>
+          <p class="receipt__foot"><span lang="en">Early Preview. Runs on your own PC.</span><span lang="de">Early Preview. Läuft auf deinem eigenen PC.</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Setup -->
+    <section class="section" id="setup" aria-labelledby="setup-title">
+      <div class="wrap setup">
+        <div class="setup__side">
+          <header class="section__head">
+            <h2 id="setup-title">
+              <span lang="en">Up and running in 4&nbsp;steps.</span>
+              <span lang="de">In 4&nbsp;Schritten startklar.</span>
+            </h2>
+            <p class="section__lead" lang="en">Most of it runs by itself. One Windows warning, one sign-in, and you are working.</p>
+            <p class="section__lead" lang="de">Das meiste läuft von allein. Eine Windows-Warnung, eine Anmeldung, und du arbeitest.</p>
+          </header>
+          <a class="btn btn--lime" data-download href="https://github.com/lenardhuebner88-rgb/weaver-releases/releases/latest">
+            <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
+            <span lang="en">Download installer</span><span lang="de">Installer laden</span>
+            <span class="btn__ver" data-version data-version-chip>&middot;&middot;&middot;</span>
+          </a>
+          <figure class="dlg dlg--setup">
+            <div class="win__bar" aria-hidden="true">
+              <img class="win__icon" src="assets/brand/favicon.svg" alt="" width="16" height="16">
+              <span class="win__title">Set up Weaver</span>
+              <span class="win__caps"><svg><use href="#i-cap-close"/></svg></span>
+            </div>
+            <img src="assets/shots/setup-agents.webp" width="1304" height="592" loading="lazy" decoding="async"
+                 alt="Weaver setup: choose your agents, here Claude and Codex ticked, with Grok, Devin and Antigravity next to them"
+                 data-alt-en="Weaver setup: choose your agents, here Claude and Codex ticked, with Grok, Devin and Antigravity next to them"
+                 data-alt-de="Weaver-Einrichtung: Agenten auswählen, hier Claude und Codex angehakt, daneben Grok, Devin und Antigravity">
+          </figure>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <div class="step__body">
+              <h3><span lang="en">Download the installer and run it</span><span lang="de">Installer laden und starten</span></h3>
+              <p lang="en">The <code>.exe</code> installs just for you, without admin rights.</p>
+              <p lang="de">Die <code>.exe</code> installiert nur für dich, ohne Adminrechte.</p>
+              <aside class="callout" aria-label="Windows SmartScreen">
+                <svg class="ic callout__ic" aria-hidden="true"><use href="#i-shield"/></svg>
+                <div>
+                  <p class="callout__title" lang="en">Windows SmartScreen will ask once</p>
+                  <p class="callout__title" lang="de">Windows SmartScreen fragt einmal nach</p>
+                  <p lang="en">The Early Preview carries no Windows code-signing certificate yet, so Windows shows <q>Windows protected your PC</q>. That is expected:</p>
+                  <p lang="de">Die Early Preview trägt noch kein Windows-Zertifikat, deshalb zeigt Windows <q>Der Computer wurde durch Windows geschützt</q>. Das ist erwartet:</p>
+                  <p class="clickpath" lang="en"><kbd>More info</kbd><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><kbd>Run anyway</kbd></p>
+                  <p class="clickpath" lang="de"><kbd>Weitere Informationen</kbd><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><kbd>Trotzdem ausführen</kbd></p>
+                </div>
+              </aside>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div class="step__body">
+              <h3><span lang="en">Let setup prepare WSL2 and the server</span><span lang="de">Die Einrichtung bereitet WSL2 und den Server vor</span></h3>
+              <p lang="en">Tick your agents, click <kbd>Install and start</kbd>, and give it about 2&nbsp;minutes. If WSL2 has to be switched on first, Windows asks once and restarts. The setup screens are in English for now.</p>
+              <p lang="de">Agenten anhaken, auf <kbd>Install and start</kbd> klicken und etwa 2&nbsp;Minuten warten. Muss WSL2 erst eingeschaltet werden, fragt Windows einmal nach und startet neu. Die Einrichtung ist vorerst auf Englisch.</p>
+              <div class="tip">
+                <svg class="ic tip__ic" aria-hidden="true"><use href="#i-terminal"/></svg>
+                <p lang="en">Is there already an older WSL on this PC? Run this in a terminal first:</p>
+                <p lang="de">Auf dem PC ist schon ein älteres WSL? Dann vorher im Terminal ausführen:</p>
+                <span class="tip__cmd">
+                  <code data-copy-text>wsl --update</code>
+                  <button type="button" class="copybtn copybtn--bare" data-copy aria-label="Copy wsl --update">
+                    <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
+                    <span data-copy-label><span lang="en">Copy</span><span lang="de">Kopieren</span></span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div class="step__body">
+              <h3><span lang="en">Connect your Claude or ChatGPT plan</span><span lang="de">Claude- oder ChatGPT-Abo verbinden</span></h3>
+              <p class="path" aria-label="Settings, Agents, Sign in with browser">
+                <kbd>Settings</kbd><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg><kbd>Agents</kbd><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg><kbd>Sign in with browser</kbd>
+              </p>
+              <p lang="en">Your browser opens, you confirm, done. Codex runs on your ChatGPT plan. No API key anywhere.</p>
+              <p lang="de">Der Browser öffnet sich, du bestätigst, fertig. Codex läuft über dein ChatGPT-Abo. Nirgends ein API-Schlüssel.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num step__num--opt" aria-hidden="true">4</span>
+            <div class="step__body">
+              <h3><span lang="en">Optional: pair your Android phone</span><span lang="de">Optional: Android-Handy koppeln</span></h3>
+              <p lang="en">Install Tailscale on PC and phone with the same account and turn on MagicDNS and HTTPS. Weaver then shows a QR code: scan it, install the app, pair.</p>
+              <p lang="de">Tailscale auf PC und Handy mit demselben Konto installieren, MagicDNS und HTTPS einschalten. Weaver zeigt dann einen QR-Code: scannen, App installieren, koppeln.</p>
+              <p class="step__after" lang="en">Updates any time: right-click the tray icon, then <kbd>Check for updates…</kbd></p>
+              <p class="step__after" lang="de">Updates jederzeit: Rechtsklick auf das Tray-Symbol, dann <kbd>Check for updates…</kbd></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Early Preview -->
+    <section class="section" id="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="preview-title">
+            <span lang="en">An early preview, honestly labeled.</span>
+            <span lang="de">Eine frühe Vorschau, ehrlich beschriftet.</span>
+          </h2>
+          <p class="section__lead" lang="en">What you need, what to expect, and where to send what breaks.</p>
+          <p class="section__lead" lang="de">Was du brauchst, was dich erwartet und wohin mit dem, was hakt.</p>
+        </header>
+
+        <div class="preview">
+          <div class="req">
+            <h3><span lang="en">What you need</span><span lang="de">Was du brauchst</span></h3>
+            <ul class="req__list">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span><strong>Windows 11</strong>, <span lang="en">64-bit</span><span lang="de">64-Bit</span></span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span lang="en"><strong>Your own AI subscription</strong>, for example Claude or ChatGPT</span><span lang="de"><strong>Dein eigenes KI-Abo</strong>, zum Beispiel Claude oder ChatGPT</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span lang="en"><strong>Optional:</strong> an Android phone and a free Tailscale account</span><span lang="de"><strong>Optional:</strong> ein Android-Handy und ein kostenloses Tailscale-Konto</span></li>
+            </ul>
+            <p class="aside">
+              <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+              <span lang="en">The phone works while your PC is awake and you are signed in to Windows. In standby, it waits.</span>
+              <span lang="de">Das Handy funktioniert, solange dein PC wach ist und du bei Windows angemeldet bist. Im Standby wartet es.</span>
+            </p>
+            <p class="notice">
+              <strong>Private Preview.</strong>
+              <span lang="en">Expect rough edges. Features and file locations may still change.</span>
+              <span lang="de">Rechne mit Ecken und Kanten. Funktionen und Ablageorte können sich noch ändern.</span>
+            </p>
+          </div>
+
+          <div class="feedback">
+            <h3><span lang="en">Found a bug? Tell us.</span><span lang="de">Fehler gefunden? Sag Bescheid.</span></h3>
+            <p lang="en">Open an issue on GitHub and attach the log files from this folder:</p>
+            <p lang="de">Eröffne ein Issue auf GitHub und häng die Logdateien aus diesem Ordner an:</p>
+            <div class="copy">
+              <code class="copy__text" data-copy-text>%LOCALAPPDATA%\<wbr>io.<wbr>github.<wbr>lenardhuebner88-rgb.<wbr>desk\<wbr>logs\</code>
+              <button type="button" class="copybtn" data-copy>
+                <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span data-copy-label><span lang="en">Copy</span><span lang="de">Kopieren</span></span>
+              </button>
+            </div>
+            <p class="copy__hint" lang="en">Paste it into the Explorer address bar or <kbd>Win</kbd>&nbsp;+&nbsp;<kbd>R</kbd>.</p>
+            <p class="copy__hint" lang="de">In die Explorer-Adresszeile oder <kbd>Win</kbd>&nbsp;+&nbsp;<kbd>R</kbd> einfügen.</p>
+            <div class="feedback__links">
+              <a class="btn btn--ghost btn--sm" href="https://github.com/lenardhuebner88-rgb/weaver-releases/issues/new">
+                <svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg>
+                <span lang="en">Report an issue</span><span lang="de">Issue melden</span>
+              </a>
+              <a class="textlink" href="https://github.com/lenardhuebner88-rgb/weaver-releases">
+                <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>weaver-releases
+              </a>
+            </div>
+          </div>
+        </div>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="close" aria-labelledby="close-title">
+      <div class="wrap close__inner">
+        <svg class="weave weave--close" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="weave__violet" d="M120 60 400 470 600 210"/>
+          <path class="weave__lime" d="M600 210 800 470 1080 60"/>
+        </svg>
+        <img class="close__shot" src="assets/shots/desktop-start.webp" width="1440" height="548" loading="lazy" decoding="async"
+             alt="Weaver's start screen asks: What should we build?"
+             data-alt-en="Weaver's start screen asks: What should we build?"
+             data-alt-de="Der Startbildschirm von Weaver fragt: What should we build?">
+        <h2 class="close__title" id="close-title">
+          <span lang="en">This question is waiting on your PC.</span>
+          <span lang="de">Diese Frage wartet auf deinem PC.</span>
+        </h2>
+        <div class="close__cta">
+          <a class="btn btn--lime" data-download href="https://github.com/lenardhuebner88-rgb/weaver-releases/releases/latest">
+            <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
+            <span lang="en">Download for Windows 11</span><span lang="de">Für Windows 11 laden</span>
+            <span class="btn__ver" data-version data-version-chip>&middot;&middot;&middot;</span>
+          </a>
+          <a class="textlink" href="https://github.com/lenardhuebner88-rgb/weaver-releases/releases">
+            <span lang="en">All releases</span><span lang="de">Alle Versionen</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <img src="assets/brand/wordmark.svg" alt="Weaver" width="64" height="24">
+      <p class="foot__note" lang="en"><strong>Private Preview.</strong> Built for Windows 11 and Android.</p>
+      <p class="foot__note" lang="de"><strong>Private Preview.</strong> Gebaut für Windows 11 und Android.</p>
+      <a class="textlink" href="https://github.com/lenardhuebner88-rgb/weaver-releases">
+        <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>lenardhuebner88-rgb/weaver-releases
+      </a>
+      <p class="foot__legal" lang="en">Claude, ChatGPT, Codex, Grok, Devin, Antigravity, Tailscale, Android and Windows are trademarks of their respective owners. Provider marks via LobeHub Icons (MIT).</p>
+      <p class="foot__legal" lang="de">Claude, ChatGPT, Codex, Grok, Devin, Antigravity, Tailscale, Android und Windows sind Marken ihrer jeweiligen Inhaber. Anbieter-Logos über LobeHub Icons (MIT).</p>
+    </div>
+  </footer>
+
+  <dialog class="video" data-video-dialog aria-label="Demo video">
+    <button type="button" class="video__close" data-video-close aria-label="Close">
+      <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="video__frame" data-video-frame></div>
+  </dialog>
+</body>
+</html>
