@@ -1,11 +1,11 @@
 {
-  "notes": "Weaver 2026.1229.1",
+  "notes": "Weaver 2026.1229.2",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSTlNNmhOOWxZa3lpck4zbEcxdGp2SEgydnNjd2M5ZTZkRTNpekVDNzVCOUpHNEZ2NlBzMkh4S1RVMlhHTU9kQ1AxYXZFbGZaUkUxMU52aTJNYTlwV2x2M1pUVFpaV2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTIwOTkxCWZpbGU6V2VhdmVyXzIwMjYuMTIyOS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyMDI2LjEyMjkuMQpwYnZ2S2d3enVTR2dVcmRpWmVYNHlxeVdxK2N0ZVBkK1RVNUR1bUNGQlB3a0E1amkyanM3VEVKM0ZVWXVKaHhMMVZCeVVMWjVLdUFEeW5UQ1lkUkJBZz09Cg==",
-      "url": "https://github.com/lenardhuebner88-rgb/weaver-releases/releases/download/product-2026.1229.1/Weaver_2026.1229.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSTlNNmhOOWxZazk4azBDay94L2tjWSs0QUVVQk1RSDFpTnN4Y3V6TUdnZVB4N0RiZzRQelNhTTNzMTAxQjNia0FpUDNjT2lhSUlHNzduMjRla3JlZXgvQklEM3JybUFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTQ5NTAxCWZpbGU6V2VhdmVyXzIwMjYuMTIyOS4yX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyMDI2LjEyMjkuMgo1TmhFSWxVSzFGRGZqOGk5TEZ5a3JTZzZrZW80anFQNGlieFdwdFluTlIrckF6YWtxSHVROGZxMzJoZmNGek5PVnhFWXY4clZtTkd3aXZ0NFhYREhCQT09Cg==",
+      "url": "https://github.com/lenardhuebner88-rgb/weaver-releases/releases/download/product-2026.1229.2/Weaver_2026.1229.2_x64-setup.exe"
     }
   },
-  "pub_date": "2026-12-29T05:10:09Z",
-  "version": "2026.1229.1"
+  "pub_date": "2026-12-29T13:05:32Z",
+  "version": "2026.1229.2"
 }
